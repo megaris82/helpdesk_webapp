@@ -3,11 +3,11 @@ const router = express.Router();
 const userController = require("../controllers/userController");
 const { authenticate, authorize } = require("../middleware/auth");
 
-// List users (agents). Supports ?role and ?register_status filters.
+//Λίστα χρηστών (αντιπρόσωποι). Υποστηρίζει φίλτρα ?role και ?register_status.
 router.get("/", authenticate, authorize("admin", "technician"), userController.list);
-// Update a user / approve a registration / assign a role (admin).
+//Ενημέρωση ενός χρήστη / έγκριση μιας εγγραφής / ανάθεση ρόλου (διαχειριστής).
 router.put("/:id", authenticate, authorize("admin"), userController.updateUser);
-// Delete a user (admin).
+//Διαγραφή ενός χρήστη (διαχειριστής).
 router.delete("/:id", authenticate, authorize("admin"), userController.deleteUser);
 
 module.exports = router;

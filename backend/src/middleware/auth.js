@@ -1,7 +1,7 @@
 const { verifyToken } = require("../utils/jwt");
 
-// Reads the "Authorization: Bearer <token>" header, checks the token, and
-// puts the decoded user (id, username, role) on req.user for later handlers.
+//Διαβάζει την κεφαλίδα "Authorization: Bearer <token>", ελέγχει το token, και
+//βάζει τον αποκωδικοποιημένο χρήστη (id, username, role) στο req.user για τους επόμενους handlers.
 function authenticate(req, res, next) {
   const header = req.headers.authorization || "";
   const [scheme, token] = header.split(" ");
@@ -18,8 +18,8 @@ function authenticate(req, res, next) {
   }
 }
 
-// Returns a middleware that only lets the given roles through.
-// Example: authorize("admin") or authorize("technician", "admin").
+//Επιστρέφει ένα middleware που αφήνει να περάσουν μόνο οι δοσμένοι ρόλοι.
+//Παράδειγμα: authorize("admin") ή authorize("technician", "admin").
 function authorize(...roles) {
   return (req, res, next) => {
     if (!req.user) {

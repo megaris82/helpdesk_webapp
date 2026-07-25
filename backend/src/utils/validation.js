@@ -1,14 +1,14 @@
-// Checks the data sent to the auth endpoints and returns a list of problems
-// plus the cleaned-up values.
+//Ελέγχει τα δεδομένα που στέλνονται στα auth endpoints και επιστρέφει μια λίστα προβλημάτων
+//μαζί με τις καθαρισμένες τιμές.
 
 const MIN_USERNAME_LENGTH = 3;
 const MIN_PASSWORD_LENGTH = 6;
 
-// Simple email pattern, also reused by userController for profile updates.
+//Απλό μοτίβο email, επαναχρησιμοποιείται επίσης από τον userController για ενημερώσεις προφίλ.
 const EMAIL_REGEX = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-// Validates the registration form. The role is hardcoded to "user" here on
-// purpose: a new account can't pick its own role, an admin assigns it later.
+//Επικυρώνει τη φόρμα εγγραφής. Ο ρόλος είναι hardcoded σε "user" εδώ επίτηδες:
+//ένας νέος λογαριασμός δεν μπορεί να επιλέξει τον δικό του ρόλο, ένας admin τον αναθέτει αργότερα.
 function validateRegister(body) {
   const errors = [];
   const {
@@ -48,7 +48,7 @@ function validateRegister(body) {
   };
 }
 
-// Validates the login form (just needs username and password).
+//Επικυρώνει τη φόρμα login (απλά χρειάζεται username και password).
 function validateLogin(body) {
   const errors = [];
   const { username, password } = body || {};

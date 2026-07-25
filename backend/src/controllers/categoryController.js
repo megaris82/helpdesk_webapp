@@ -7,7 +7,7 @@ const {
 } = require("../models/categoryModel");
 const { PRIORITIES } = require("../utils/constants");
 
-// Checks the category form: name is required, priority must be low/medium/high.
+//Ελέγχει τη φόρμα κατηγορίας: το όνομα είναι υποχρεωτικό, η προτεραιότητα πρέπει να είναι low/medium/high.
 function validate(body) {
   const errors = [];
   const name = body && typeof body.name === "string" ? body.name.trim() : "";
@@ -23,7 +23,7 @@ function validate(body) {
   return { errors, value: { name, priority } };
 }
 
-// GET /api/categories — list all categories.
+//GET /api/categories — προβολή όλων των κατηγοριών.
 async function list(req, res, next) {
   try {
     const categories = await findAll();
@@ -33,7 +33,7 @@ async function list(req, res, next) {
   }
 }
 
-// POST /api/categories — create a category.
+//POST /api/categories — δημιουργία κατηγορίας.
 async function createCategory(req, res, next) {
   try {
     const { errors, value } = validate(req.body);
@@ -47,7 +47,7 @@ async function createCategory(req, res, next) {
   }
 }
 
-// PUT /api/categories/:id — update a category.
+//PUT /api/categories/:id — ενημέρωση κατηγορίας.
 async function updateCategory(req, res, next) {
   try {
     const existing = await findById(req.params.id);
@@ -65,7 +65,7 @@ async function updateCategory(req, res, next) {
   }
 }
 
-// DELETE /api/categories/:id — delete a category.
+//DELETE /api/categories/:id — διαγραφή κατηγορίας.
 async function deleteCategory(req, res, next) {
   try {
     const ok = await remove(req.params.id);

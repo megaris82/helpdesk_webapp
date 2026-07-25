@@ -1,30 +1,30 @@
-// Logic for users.html: admin user management (list, edit, delete) and
-// registration approval. Also loads the country/city dropdowns for the edit form.
+//Λογική για το users.html: διαχείριση χρηστών από διαχειριστή (λίστα, επεξεργασία, διαγραφή) και
+//έγκριση εγγραφής. Επίσης φορτώνει τα dropdowns country/city για τη φόρμα επεξεργασίας.
 
-// Only admins can open this page; requireAuth redirects everyone else away.
+//Μόνο διαχειριστές μπορούν να ανοίξουν αυτή τη σελίδα· το requireAuth απομακρύνει όλους τους άλλους.
 const user = requireAuth(["admin"]);
-// Users cached by id, for the edit dialog.
+//Χρήστες στην κρυφή μνήμη ανά id, για τον διάλογο επεξεργασίας.
 let usersById = {};
-// country -> list of cities, for the edit form.
+//country -> λίστα πόλεων, για τη φόρμα επεξεργασίας.
 const cities = {};
-// Whether the country list has finished loading from the API.
+//Αν η λίστα χωρών έχει ολοκληρώσει τη φόρτωση από το API.
 let countriesLoaded = false;
-// Country/city to preselect once the list is ready (used when opening the edit
-// dialog before the API responded).
+//Χώρα/πόλη προς προεπιλογή μόλις η λίστα είναι έτοιμη (χρησιμοποιείται κατά το άνοιγμα του
+//διαλόγου επεξεργασίας πριν απαντήσει το API).
 const pendingSelection = {};
 
-// On load: build nav, load users and countries, and wire up the filters.
+//Κατά τη φόρτωση: δημιουργία nav, φόρτωση χρηστών και χωρών, και σύνδεση των φίλτρων.
 if (user) {
   mountNav(user);
   loadUsers();
   loadCountries();
 
-  // Reload the user table when the role/status filters change.
+  //Επαναφόρτωση του πίνακα χρηστών όταν αλλάζουν τα φίλτρα ρόλου/κατάστασης.
   document.getElementById("filterRole").addEventListener("change", loadUsers);
   document.getElementById("filterStatus").addEventListener("change", loadUsers);
 }
 
-// Fetch the country list from the external API and fill the country <select>.
+//Λήψη της λίστας χωρών από το εξωτερικό API και γέμισμα του <select> χωρών.
 function loadCountries() {
   const country = document.getElementById("country");
   if (country.options.length > 1) {
@@ -45,8 +45,8 @@ function loadCountries() {
         cities[c.country] = c.cities || [];
       }
       countriesLoaded = true;
-      // If the edit dialog was opened before the list arrived, apply the
-      // saved country/city selection now.
+      //Αν ο διάλογος επεξεργασίας άνοιξε πριν φτάσει η λίστα, εφαρμογή της
+      //αποθηκευμένης επιλογής country/city τώρα.
       if (pendingSelection.country) {
         country.value = pendingSelection.country;
         onCountryChange();
@@ -60,7 +60,7 @@ function loadCountries() {
     });
 }
 
-// Refill the city <select> when the country changes.
+//Ξαναγέμισμα του <select> πόλης όταν αλλάζει η χώρα.
 function onCountryChange() {
   const country = document.getElementById("country");
   const city = document.getElementById("city");
@@ -79,7 +79,7 @@ function onCountryChange() {
   city.disabled = list.length === 0;
 }
 
-// Load users from the API with the current filters and render the table.
+//Φόρτωση χρηστών από το API με τα τρέχοντα φίλτρα και απόδοση του πίνακα.
 function loadUsers() {
   const role = document.getElementById("filterRole").value;
   const status = document.getElementById("filterStatus").value;
@@ -122,7 +122,7 @@ function loadUsers() {
     });
 }
 
-// Open the edit dialog for a user, pre-filling their data (including country/city).
+//Άνοιγμα του διαλόγου επεξεργασίας για έναν χρήστη, προγεμίζοντας τα δεδομένα του (συμπεριλαμβανομένων country/city).
 function editUser(id) {
   const u = usersById[id];
   if (!u) {
@@ -135,8 +135,8 @@ function editUser(id) {
   document.getElementById("email").value = u.email || "";
   document.getElementById("address").value = u.address || "";
   if (!countriesLoaded) {
-    // The country list isn't ready yet, so remember the selection and apply it
-    // when loadCountries finishes.
+    //Η λίστα χωρών δεν είναι ακόμα έτοιμη, οπότε απομνημόνευση της επιλογής και εφαρμογή της
+    //όταν ολοκληρωθεί η loadCountries.
     pendingSelection.country = u.country || "";
     pendingSelection.city = u.city || "";
   } else {
@@ -149,7 +149,7 @@ function editUser(id) {
   openModalById("userOverlay");
 }
 
-// Save edits (role and registration status are how an admin approves/rejects).
+//Αποθήκευση επεξεργασιών (ρόλος και κατάσταση εγγραφής είναι ο τρόπος με τον οποίο ένας διαχειριστής εγκρίνει/απορρίπτει).
 function saveUser(e) {
   e.preventDefault();
   const id = document.getElementById("userId").value;
@@ -178,7 +178,7 @@ function saveUser(e) {
     });
 }
 
-// Delete a user after confirmation.
+//Διαγραφή χρήστη μετά από επιβεβαίωση.
 function deleteUser(id) {
   confirmDialog("Διαγραφή χρήστη;", function () {
     api("/api/users/" + id, { method: "DELETE" })

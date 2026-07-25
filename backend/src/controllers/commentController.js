@@ -1,8 +1,8 @@
 const { findByTicket, create } = require("../models/commentModel");
 const { findById } = require("../models/ticketModel");
 
-// GET /api/tickets/:id/comments — returns the comments on a ticket. Regular
-// users can only read comments on their own tickets; agents can read any.
+//GET /api/tickets/:id/comments — επιστρέφει τα σχόλια ενός αιτήματος. Οι απλοί
+//χρήστες μπορούν να διαβάσουν σχόλια μόνο στα δικά τους αιτήματα· οι αντιπρόσωποι μπορούν να διαβάσουν οποιοδήποτε.
 async function list(req, res, next) {
   try {
     const ticket = await findById(req.params.id);
@@ -22,7 +22,7 @@ async function list(req, res, next) {
   }
 }
 
-// POST /api/tickets/:id/comments — an agent adds a comment/note to a ticket.
+//POST /api/tickets/:id/comments — ένας αντιπρόσωπος προσθέτει ένα σχόλιο/σημείωση σε ένα αίτημα.
 async function addComment(req, res, next) {
   try {
     const ticketId = req.params.id;

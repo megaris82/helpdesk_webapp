@@ -1,7 +1,7 @@
-// Logic for categories.html: admin category management (list, create, edit,
-// delete) with a priority level.
+//Λογική για το categories.html: διαχείριση κατηγοριών από διαχειριστή (λίστα, δημιουργία, επεξεργασία,
+//διαγραφή) με επίπεδο προτεραιότητας.
 
-// Only admins can open this page; requireAuth redirects everyone else away.
+//Μόνο διαχειριστές μπορούν να ανοίξουν αυτή τη σελίδα· το requireAuth απομακρύνει όλους τους άλλους.
 const user = requireAuth(["admin"]);
 
 if (user) {
@@ -9,7 +9,7 @@ if (user) {
   loadCategories();
 }
 
-// Load categories from the API and render the table.
+//Φόρτωση κατηγοριών από το API και απόδοση του πίνακα.
 function loadCategories() {
   api("/api/categories")
     .then(function (res) {
@@ -22,9 +22,9 @@ function loadCategories() {
       let html = "";
       for (let i = 0; i < categories.length; i++) {
         const c = categories[i];
-        // The edit button passes the current name and priority straight into
-        // the onclick. The name is escaped and its single quotes encoded so the
-        // JS string literal doesn't break.
+        //Το κουμπί επεξεργασίας περνάει το τρέχον όνομα και προτεραιότητα απευθείας στο
+        //onclick. Το όνομα γίνεται escape και τα single quotes κωδικοποιούνται ώστε το
+        //JS string literal να μην σπάσει.
         html +=
           "<tr>" +
           "<td>" + c.id + "</td>" +
@@ -45,7 +45,7 @@ function loadCategories() {
     });
 }
 
-// Reset the side-panel form for creating a new category.
+//Επαναφορά της φόρμας του πλαϊνού πάνελ για δημιουργία νέας κατηγορίας.
 function openCategoryModal() {
   document.getElementById("categoryModalTitle").textContent = "Νέα Κατηγορία";
   document.getElementById("categoryId").value = "";
@@ -54,7 +54,7 @@ function openCategoryModal() {
   document.getElementById("name").focus();
 }
 
-// Open the edit dialog for a category (values come from the table row).
+//Άνοιγμα του διαλόγου επεξεργασίας για μια κατηγορία (οι τιμές έρχονται από τη γραμμή του πίνακα).
 function editCategory(id, name, priority) {
   document.getElementById("editCategoryId").value = id;
   document.getElementById("editName").value = name;
@@ -62,7 +62,7 @@ function editCategory(id, name, priority) {
   openModalById("categoryEditOverlay");
 }
 
-// Save an edited category via PUT.
+//Αποθήκευση επεξεργασμένης κατηγορίας μέσω PUT.
 function saveCategoryEdit(e) {
   e.preventDefault();
   const id = document.getElementById("editCategoryId").value;
@@ -86,8 +86,8 @@ function saveCategoryEdit(e) {
     });
 }
 
-// Create a new category (the side-panel form submits here). If categoryId is
-// set it does a PUT instead, so the same form can edit too.
+//Δημιουργία νέας κατηγορίας (η φόρμα του πλαϊνού πάνελ υποβάλλεται εδώ). Αν το categoryId
+//έχει οριστεί κάνει PUT αντί για αυτό, ώστε η ίδια φόρμα να μπορεί να επεξεργάζεται επίσης.
 function saveCategory(e) {
   e.preventDefault();
   const id = document.getElementById("categoryId").value;
@@ -113,7 +113,7 @@ function saveCategory(e) {
     });
 }
 
-// Delete a category after confirmation.
+//Διαγραφή κατηγορίας μετά από επιβεβαίωση.
 function deleteCategory(id) {
   confirmDialog("Διαγραφή κατηγορίας;", function () {
     api("/api/categories/" + id, { method: "DELETE" })

@@ -13,6 +13,10 @@ services:
       - PORT=3000
       - NODE_ENV=production
       - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=helpdesk
+      - DB_PASSWORD=helpdeskpass
+      - DB_NAME=helpdesk
     depends_on:
       db:
         condition: service_healthy

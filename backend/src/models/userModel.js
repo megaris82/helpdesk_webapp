@@ -1,7 +1,7 @@
 const { pool } = require("../db");
 const bcrypt = require("bcryptjs");
 
-// Find a user by username (used by login and to check for duplicates).
+//Εύρεση ενός χρήστη βάσει ονόματος χρήστη (χρησιμοποιείται από τη σύνδεση και για έλεγχο διπλοτύπων).
 async function findByUsername(username) {
   const [rows] = await pool.query("SELECT * FROM users WHERE username = ?", [
     username,
@@ -9,7 +9,7 @@ async function findByUsername(username) {
   return rows[0] || null;
 }
 
-// Find a user by id, without returning the password hash.
+//Εύρεση ενός χρήστη βάσει id, χωρίς επιστροφή του hash του κωδικού.
 async function findById(id) {
   const [rows] = await pool.query(
     "SELECT id, username, firstName, lastName, email, country, city, address, role, register_status, created_at FROM users WHERE id = ?",
@@ -18,7 +18,7 @@ async function findById(id) {
   return rows[0] || null;
 }
 
-// Create a new user. The password is hashed with bcrypt before saving.
+//Δημιουργία νέου χρήστη. Ο κωδικός περνάει από hash με bcrypt πριν την αποθήκευση.
 async function create(user) {
   const hashed = await bcrypt.hash(user.password, 10);
   const [result] = await pool.query(
@@ -40,12 +40,12 @@ async function create(user) {
   return findById(result.insertId);
 }
 
-// Compare a plaintext password from the login form with the stored hash.
+//Σύγκριση ενός κωδικού απλού κειμένου από τη φόρμα σύνδεσης με το αποθηκευμένο hash.
 async function verifyPassword(plain, hashed) {
   return bcrypt.compare(plain, hashed);
 }
 
-// List users, optionally filtered by role and/or registration status.
+//Λίστα χρηστών, προαιρετικά φιλτραρισμένη βάσει ρόλου και/ή κατάστασης εγγραφής.
 async function findAll(filters = {}) {
   const where = [];
   const params = [];
@@ -65,7 +65,7 @@ async function findAll(filters = {}) {
   return rows;
 }
 
-// Update a user's editable fields (profile info, role, registration status).
+//Ενημέρωση των επεξεργάσιμων πεδίων ενός χρήστη (στοιχεία προφίλ, ρόλος, κατάσταση εγγραφής).
 async function update(id, fields) {
   await pool.query(
     `UPDATE users
@@ -86,13 +86,13 @@ async function update(id, fields) {
   return findById(id);
 }
 
-// Delete a user. Returns true if a row was actually removed.
+//Διαγραφή ενός χρήστη. Επιστρέφει true αν αφαιρέθηκε όντως γραμμή.
 async function remove(id) {
   const [result] = await pool.query("DELETE FROM users WHERE id = ?", [id]);
   return result.affectedRows > 0;
 }
 
-// Count how many admins exist. Used to stop the last admin from being removed.
+//Καταμέτρηση του πλήθους των διαχειριστών. Χρησιμοποιείται για να αποτραπεί η αφαίρεση του τελευταίου διαχειριστή.
 async function countAdmins() {
   const [rows] = await pool.query(
     "SELECT COUNT(*) AS n FROM users WHERE role = ?",

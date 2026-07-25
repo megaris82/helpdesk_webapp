@@ -12,8 +12,8 @@ const {
 const { findById: findUserById } = require("../models/userModel");
 const { TICKET_STATUSES } = require("../utils/constants");
 
-// Groups each ticket's attachment file paths under t.attachments, so the API
-// response has them nested instead of as a separate list.
+//Ομαδοποιεί τις διαδρομές αρχείων των συνημμένων κάθε αιτήματος κάτω από το t.attachments, ώστε η
+//απόκριση του API να τα έχει ένθετα αντί ως ξεχωριστή λίστα.
 function mergeAttachments(tickets, attachments) {
   const byTicket = {};
   for (const a of attachments) {
@@ -27,7 +27,7 @@ function mergeAttachments(tickets, attachments) {
   }
 }
 
-// GET /api/tickets — agents see all tickets, regular users only their own.
+//GET /api/tickets — οι αντιπρόσωποι βλέπουν όλα τα αιτήματα, οι απλοί χρήστες μόνο τα δικά τους.
 async function list(req, res, next) {
   try {
     const isAgent = req.user.role === "admin" || req.user.role === "technician";
@@ -41,7 +41,7 @@ async function list(req, res, next) {
   }
 }
 
-// POST /api/tickets — a user creates a ticket, optionally with one image.
+//POST /api/tickets — ένας χρήστης δημιουργεί ένα αίτημα, προαιρετικά με μία εικόνα.
 async function createTicket(req, res, next) {
   try {
     const category_id = Number(req.body.category_id);
@@ -64,7 +64,7 @@ async function createTicket(req, res, next) {
       description: description,
     });
 
-    // If multer saved a file, store its URL on the ticket.
+    //Αν το multer αποθήκευσε ένα αρχείο, αποθήκευσε το URL του στο αίτημα.
     let file_path = null;
     if (req.file) {
       file_path = "/api/uploads/" + req.file.filename;
@@ -89,7 +89,7 @@ async function createTicket(req, res, next) {
   }
 }
 
-// PATCH /api/tickets/:id — agents update status, assignee, and/or resolution.
+//PATCH /api/tickets/:id — οι αντιπρόσωποι ενημερώνουν κατάσταση, ανάδοχο, και/ή επίλυση.
 async function updateTicket(req, res, next) {
   try {
     const ticket = await findById(req.params.id);
@@ -107,11 +107,11 @@ async function updateTicket(req, res, next) {
     }
     if (assigned_to !== undefined) {
       if (assigned_to === null) {
-        // null means "unassign", which is fine.
+        //null σημαίνει "αφαίρεση ανάθεσης", κάτι που είναι εντάξει.
       } else {
         const assigneeId = Number(assigned_to);
-        // Number.isInteger catches strings like "abc" (which become NaN and
-        // would silently pass a "Number(x) <= 0" check).
+//Το Number.isInteger πιάνει συμβολοσειρές όπως το "abc" (που γίνονται NaN και
+//θα περνούσαν αθόρυβα τον έλεγχο "Number(x) <= 0").
         if (!Number.isInteger(assigneeId) || assigneeId <= 0) {
           errors.push("assigned_to must be a valid user id or null");
         } else {
@@ -132,7 +132,7 @@ async function updateTicket(req, res, next) {
       return res.status(400).json({ error: "Validation failed", details: errors });
     }
 
-    // Only run the updates for fields that were actually sent.
+    //Εκτέλεσε τις ενημερώσεις μόνο για τα πεδία που στάλθηκαν όντως.
     if (status !== undefined) {
       await updateStatus(ticket.id, status);
     }
@@ -143,7 +143,7 @@ async function updateTicket(req, res, next) {
       await setResolution(ticket.id, resolution);
     }
 
-    // Return the ticket in its new state.
+    //Επιστρέφει το αίτημα στη νέα του κατάσταση.
     const updated = await findById(ticket.id);
     const attachments = await findAttachmentsByTickets([updated.id]);
     mergeAttachments([updated], attachments);

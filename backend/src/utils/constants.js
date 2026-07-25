@@ -1,4 +1,4 @@
-// Allowed values for the enum-like columns, used for validation in controllers.
+//Επιτρεπόμενες τιμές για τις στήλες τύπου enum, χρησιμοποιούνται για επικύρωση στους controllers.
 const ROLES = ["user", "technician", "admin"];
 const REGISTER_STATUSES = ["pending", "denied", "accepted"];
 const TICKET_STATUSES = ["open", "in_progress", "closed"];

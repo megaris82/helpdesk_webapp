@@ -1,18 +1,18 @@
 const { pool } = require("../db");
 
-// All categories, ordered by name.
+//Όλες οι κατηγορίες, ταξινομημένες βάσει ονόματος.
 async function findAll() {
   const [rows] = await pool.query("SELECT * FROM categories ORDER BY name");
   return rows;
 }
 
-// One category by id.
+//Μία κατηγορία βάσει id.
 async function findById(id) {
   const [rows] = await pool.query("SELECT * FROM categories WHERE id = ?", [id]);
   return rows[0] || null;
 }
 
-// Create a category.
+//Δημιουργία μιας κατηγορίας.
 async function create(category) {
   const [result] = await pool.query(
     "INSERT INTO categories (name, priority) VALUES (?, ?)",
@@ -21,7 +21,7 @@ async function create(category) {
   return findById(result.insertId);
 }
 
-// Update a category's name and priority.
+//Ενημέρωση του ονόματος και της προτεραιότητας μιας κατηγορίας.
 async function update(id, category) {
   await pool.query("UPDATE categories SET name = ?, priority = ? WHERE id = ?", [
     category.name,
@@ -31,7 +31,7 @@ async function update(id, category) {
   return findById(id);
 }
 
-// Delete a category. Returns true if a row was removed.
+//Διαγραφή μιας κατηγορίας. Επιστρέφει true αν αφαιρέθηκε γραμμή.
 async function remove(id) {
   const [result] = await pool.query("DELETE FROM categories WHERE id = ?", [id]);
   return result.affectedRows > 0;

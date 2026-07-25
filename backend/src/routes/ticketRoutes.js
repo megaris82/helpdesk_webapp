@@ -6,8 +6,8 @@ const commentController = require("../controllers/commentController");
 const { authenticate, authorize } = require("../middleware/auth");
 const { upload } = require("../utils/multer");
 
-// Wraps multer so upload errors come back as JSON instead of Express's
-// default HTML error page.
+//Περιτυλίγει το multer ώστε τα σφάλματα μεταφόρτωσης να επιστρέφονται ως JSON αντί για την
+//προεπιλεγμένη σελίδα σφάλματος HTML του Express.
 function handleUpload(req, res, next) {
   upload(req, res, function (err) {
     if (err) {
@@ -24,14 +24,14 @@ function handleUpload(req, res, next) {
   });
 }
 
-// List tickets (agents see all, users see their own).
+//Λίστα αιτημάτων (οι αντιπρόσωποι βλέπουν όλα, οι χρήστες τα δικά τους).
 router.get("/", authenticate, ticketController.list);
-// Create a ticket with an optional attachment.
+//Δημιουργία ενός αιτήματος με προαιρετικό συνημμένο.
 router.post("/", authenticate, authorize("user"), handleUpload, ticketController.createTicket);
 
-// List comments on a ticket.
+//Λίστα σχολίων σε ένα αίτημα.
 router.get("/:id/comments", authenticate, commentController.list);
-// Add a comment to a ticket (agents only).
+//Προσθήκη ενός σχολίου σε ένα αίτημα (μόνο αντιπρόσωποι).
 router.post(
   "/:id/comments",
   authenticate,
@@ -39,7 +39,7 @@ router.post(
   commentController.addComment
 );
 
-// Update a ticket's status / assignee / resolution (agents only).
+//Ενημέρωση κατάστασης / αποδέκτη / επίλυσης ενός αιτήματος (μόνο αντιπρόσωποι).
 router.patch("/:id", authenticate, authorize("technician", "admin"), ticketController.updateTicket);
 
 module.exports = router;

@@ -9,7 +9,7 @@
 </head>
 
 <body>
-  <!-- Top navigation with login / register buttons -->
+  <!--πλοήγηση με κουμπιά σύνδεσης / εγγραφής-->
   <nav class="nav">
     <div class="nav-brand">
       <div class="name">Delp - The Help Desk WebApp</div>
@@ -20,13 +20,13 @@
     </div>
   </nav>
 
-  <!-- Hero / welcome section -->
+  <!--Ενότητα Hero/καλωσορίσματος-->
   <main class="hero">
     <h1>Καλώς ήρθατε στο Delp</h1>
     <p>Το σύστημα Help Desk για την υποστήριξη του οργανισμού σας.</p>
   </main>
 
-  <!-- Modal that switches between login and register tabs -->
+  <!--Παράθυρο που εναλλάσσεται μεταξύ καρτελών σύνδεσης και εγγραφής-->
   <div id="overlay" class="overlay" onclick="if (event.target === this) closeModal()">
     <div class="modal">
       <button class="modal-close" onclick="closeModal()">&times;</button>
@@ -37,14 +37,14 @@
         <button id="tabRegister" class="tab" onclick="setMode('register')">Εγγραφή</button>
       </div>
 
-      <!-- Shared form for login and registration; extra fields are shown only in register mode -->
+      <!--κοινή φόρμα για σύνδεση και εγγραφή τα επιπλέον πεδία εμφανίζονται μόνο σε λειτουργία εγγραφής-->
       <form id="authForm" onsubmit="submitForm(event)">
         <div class="field">
           <label for="username">Username</label>
           <input type="text" id="username" name="username" />
         </div>
 
-        <!-- Registration-only fields -->
+        <!-- Πεδία μόνο για εγγραφή -->
         <div class="field register-only">
           <label for="firstName">Όνομα</label>
           <input type="text" id="firstName" name="firstName" />
@@ -59,14 +59,12 @@
         </div>
         <div class="field register-only">
           <label for="country">Χώρα</label>
-          <!-- Country options are populated from the external CountriesNow API -->
           <select id="country" name="country" onchange="onCountryChange()">
             <option value="">Επιλέξτε χώρα…</option>
           </select>
         </div>
         <div class="field register-only">
           <label for="city">Πόλη</label>
-          <!-- City options depend on the selected country (filled from the API response) -->
           <select id="city" name="city" disabled>
             <option value="">Επιλέξτε πρώτα χώρα…</option>
           </select>

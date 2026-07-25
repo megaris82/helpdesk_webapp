@@ -1,18 +1,18 @@
-// Logic for index.html: the login/registration modal and the country/city
-// dropdowns that are filled from the CountriesNow API.
+//Λογική για το index.html: το modal σύνδεσης/εγγραφής και τα dropdowns χώρα/πόλη
+//που γεμίζουν από το CountriesNow API.
 
-// API endpoints for the two auth actions.
+//API endpoints για τις δύο ενέργειες αυθεντικοποίησης.
 const ENDPOINTS = {
   login: "/api/auth/login",
   register: "/api/auth/register",
 };
 
-// Which mode the modal is in right now: "login" or "register".
+//Σε ποιο mode βρίσκεται αυτή τη στιγμή το modal: "login" ή "register".
 let mode = "login";
-// country -> list of cities, cached so we don't re-fetch on every country change.
+//χώρα -> λίστα πόλεων, βρίσκονται σε cache ώστε να μην τα ξαναφέρουμε σε κάθε αλλαγή χώρας.
 const cities = {};
 
-// Switch the modal between login and register, showing/hiding the extra fields.
+//Εναλλάσσει το modal μεταξύ login και register, εμφανίζοντας/κρύβοντας τα επιπλέον πεδία.
 function setMode(next) {
   mode = next;
   const isLogin = next === "login";
@@ -45,19 +45,19 @@ function setMode(next) {
   }
 }
 
-// Open the modal in the given mode.
+//Ανοίγει το modal στο δεδομένο mode.
 function openModal(startMode) {
   setMode(startMode);
   document.getElementById("overlay").className = "overlay open";
 }
 
-// Close the modal.
+//Κλείνει το modal.
 function closeModal() {
   document.getElementById("overlay").className = "overlay";
 }
 
-// Fetch the country list from the external API and fill the country <select>.
-// Only runs once; after that the options are already there.
+//Φέρνει τη λίστα χωρών από το εξωτερικό API και γεμίζει το <select> των χωρών.
+//Τρέχει μόνο μία φορά· μετά οι επιλογές υπάρχουν ήδη.
 function loadCountries() {
   const country = document.getElementById("country");
   if (country.options.length > 1) {
@@ -83,7 +83,7 @@ function loadCountries() {
     });
 }
 
-// When the country changes, refill the city <select> from the cached list.
+//Όταν αλλάζει η χώρα, ξαναγεμίζει το <select> της πόλης από τη λίστα στο cache.
 function onCountryChange() {
   const country = document.getElementById("country");
   const city = document.getElementById("city");
@@ -102,7 +102,7 @@ function onCountryChange() {
   city.disabled = list.length === 0;
 }
 
-// Submit the login or registration form depending on the current mode.
+//Υποβάλλει τη φόρμα σύνδεσης ή εγγραφής ανάλογα με το τρέχον mode.
 function submitForm(e) {
   e.preventDefault();
 
@@ -122,7 +122,7 @@ function submitForm(e) {
     payload.city = document.getElementById("city").value;
     payload.address = document.getElementById("address").value;
 
-    // Match the backend minimum password length before sending.
+    //Τηρεί το ελάχιστο μήκος κωδικού του backend πριν την αποστολή.
     if (payload.password.length < 6) {
       notify("Ο κωδικός πρέπει να έχει τουλάχιστον 6 χαρακτήρες.", "error");
       return;
@@ -155,8 +155,8 @@ function submitForm(e) {
         } else {
           text = data.message || data.error || "Κάτι πήγε στραβά.";
         }
-        // A denied/pending registration is shown as a popup so the user knows
-        // their account hasn't been approved yet.
+        //Μια εγγραφή που απορρίφθηκε ή είναι σε αναμονή εμφανίζεται ως popup ώστε ο χρήστης να γνωρίζει
+        //ότι ο λογαριασμός του δεν έχει εγκριθεί ακόμα.
         if (status === 403 && data.error && data.error.indexOf("Registration ") === 0) {
           if (data.error === "Registration denied") {
             text = "Η εγγραφή σας απορρίφθηκε.";
@@ -173,7 +173,7 @@ function submitForm(e) {
         notify("Το αίτημά σας υποβλήθηκε. Ο διαχειριστής θα το εξετάσει και θα αναθέσει ρόλο.", "info");
         setTimeout(closeModal, 5000);
       } else {
-        // Save the token and user, then go to the dashboard.
+        //Αποθηκεύει το token και το χρήστη, και μετά πάει στο dashboard.
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
         window.location.href = "html/dashboard.html";

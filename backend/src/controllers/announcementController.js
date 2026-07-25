@@ -6,7 +6,7 @@ const {
   remove,
 } = require("../models/announcementModel");
 
-// Checks the title/body sent from the form. Only the title is required.
+//Ελέγχει τον τίτλο/σώμα που στάλθηκε από τη φόρμα. Μόνο ο τίτλος είναι υποχρεωτικός.
 function validate(body) {
   const errors = [];
   const title = body && typeof body.title === "string" ? body.title.trim() : "";
@@ -19,7 +19,7 @@ function validate(body) {
   return { errors, value: { title, body: bodyText } };
 }
 
-// GET /api/announcements — list all announcements.
+//GET /api/announcements — προβολή όλων των ανακοινώσεων.
 async function list(req, res, next) {
   try {
     const announcements = await findAll();
@@ -29,7 +29,7 @@ async function list(req, res, next) {
   }
 }
 
-// POST /api/announcements — create an announcement as the logged-in admin.
+//POST /api/announcements — δημιουργία ανακοίνωσης από τον συνδεδεμένο διαχειριστή.
 async function createAnnouncement(req, res, next) {
   try {
     const { errors, value } = validate(req.body);
@@ -43,7 +43,7 @@ async function createAnnouncement(req, res, next) {
   }
 }
 
-// PUT /api/announcements/:id — update an existing announcement.
+//PUT /api/announcements/:id — ενημέρωση μιας υπάρχουσας ανακοίνωσης.
 async function updateAnnouncement(req, res, next) {
   try {
     const existing = await findById(req.params.id);
@@ -61,7 +61,7 @@ async function updateAnnouncement(req, res, next) {
   }
 }
 
-// DELETE /api/announcements/:id — delete an announcement.
+//DELETE /api/announcements/:id — διαγραφή μιας ανακοίνωσης.
 async function deleteAnnouncement(req, res, next) {
   try {
     const ok = await remove(req.params.id);

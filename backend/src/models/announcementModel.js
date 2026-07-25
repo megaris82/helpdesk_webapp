@@ -1,6 +1,6 @@
 const { pool } = require("../db");
 
-// All announcements, newest first, with the author's username joined in.
+//Όλες οι ανακοινώσεις, νεότερες πρώτα, με το όνομα χρήστη του συγγραφέα ενωμένο.
 async function findAll() {
   const [rows] = await pool.query(
     `SELECT a.id, a.title, a.body, a.created_at, u.username AS created_by
@@ -11,13 +11,13 @@ async function findAll() {
   return rows;
 }
 
-// One announcement by id.
+//Μία ανακοίνωση βάσει id.
 async function findById(id) {
   const [rows] = await pool.query("SELECT * FROM announcements WHERE id = ?", [id]);
   return rows[0] || null;
 }
 
-// Create an announcement. created_by is the admin's user id.
+//Δημιουργία μιας ανακοίνωσης. Το created_by είναι το id χρήστη του διαχειριστή.
 async function create(announcement) {
   const [result] = await pool.query(
     "INSERT INTO announcements (title, body, created_by) VALUES (?, ?, ?)",
@@ -26,7 +26,7 @@ async function create(announcement) {
   return findById(result.insertId);
 }
 
-// Update an announcement's title and body.
+//Ενημέρωση του τίτλου και του σώματος μιας ανακοίνωσης.
 async function update(id, announcement) {
   await pool.query("UPDATE announcements SET title = ?, body = ? WHERE id = ?", [
     announcement.title,
@@ -36,7 +36,7 @@ async function update(id, announcement) {
   return findById(id);
 }
 
-// Delete an announcement. Returns true if a row was removed.
+//Διαγραφή μιας ανακοίνωσης. Επιστρέφει true αν αφαιρέθηκε γραμμή.
 async function remove(id) {
   const [result] = await pool.query("DELETE FROM announcements WHERE id = ?", [id]);
   return result.affectedRows > 0;

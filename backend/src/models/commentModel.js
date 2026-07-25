@@ -1,6 +1,6 @@
 const { pool } = require("../db");
 
-// All comments for a ticket, oldest first, with the author's username and role.
+//Όλα τα σχόλια για ένα αίτημα, παλαιότερα πρώτα, με το όνομα χρήστη και τον ρόλο του συγγραφέα.
 async function findByTicket(ticket_id) {
   const [rows] = await pool.query(
     `SELECT c.id, c.body, c.created_at, u.username AS author, u.role AS author_role
@@ -13,7 +13,7 @@ async function findByTicket(ticket_id) {
   return rows;
 }
 
-// Create a comment, then fetch it back with the author info joined in.
+//Δημιουργία ενός σχολίου και έπειτα ανάκτησή του με τα στοιχεία του συγγραφέα ενωμένα.
 async function create({ ticket_id, user_id, body }) {
   const [result] = await pool.query(
     `INSERT INTO comments (ticket_id, user_id, body)

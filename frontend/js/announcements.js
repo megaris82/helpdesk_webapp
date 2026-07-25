@@ -1,17 +1,17 @@
-// Logic for announcements.html: admin announcement management (list, create,
-// edit, delete).
+//Λογική για το announcements.html: διαχείριση ανακοινώσεων από διαχειριστή (λίστα, δημιουργία,
+//επεξεργασία, διαγραφή).
 
-// Only admins can open this page; requireAuth redirects everyone else away.
+//Μόνο διαχειριστές μπορούν να ανοίξουν αυτή τη σελίδα· το requireAuth απομακρύνει όλους τους άλλους.
 const user = requireAuth(["admin"]);
 
 if (user) {
   mountNav(user);
-  // Show the create form in the side panel.
+  //Εμφάνιση της φόρμας δημιουργίας στο πλαϊνό πάνελ.
   document.getElementById("announcementPanel").style.display = "block";
   loadAnnouncements();
 }
 
-// Load announcements and render them with edit/delete buttons.
+//Φόρτωση ανακοινώσεων και απόδοσή τους με κουμπιά επεξεργασίας/διαγραφής.
 function loadAnnouncements() {
   api("/api/announcements")
     .then(function (res) {
@@ -44,8 +44,8 @@ function loadAnnouncements() {
     });
 }
 
-// Open the edit dialog, copying the announcement's current values into the form.
-// Reads them back out of the rendered card via the data-title/data-body hooks.
+//Άνοιγμα του διαλόγου επεξεργασίας, αντιγράφοντας τις τρέχουσες τιμές της ανακοίνωσης στη φόρμα.
+//Τις διαβάζει πίσω από την αποδιδόμενη κάρτα μέσω των data-title/data-body hooks.
 function editAnnouncement(id) {
   const card = document.getElementById("announcement-" + id);
   document.getElementById("editAnnouncementId").value = id;
@@ -54,7 +54,7 @@ function editAnnouncement(id) {
   openModalById("announcementEditOverlay");
 }
 
-// Save an edited announcement via PUT.
+//Αποθήκευση επεξεργασμένης ανακοίνωσης μέσω PUT.
 function saveAnnouncementEdit(e) {
   e.preventDefault();
   const id = document.getElementById("editAnnouncementId").value;
@@ -78,8 +78,8 @@ function saveAnnouncementEdit(e) {
     });
 }
 
-// Create a new announcement (the side-panel form submits here). If
-// announcementId is set it does a PUT instead, so the same form can edit too.
+//Δημιουργία νέας ανακοίνωσης (η φόρμα του πλαϊνού πάνελ υποβάλλεται εδώ). Αν
+//έχει οριστεί το announcementId κάνει PUT αντί για αυτό, ώστε η ίδια φόρμα να μπορεί να επεξεργάζεται επίσης.
 function saveAnnouncement(e) {
   e.preventDefault();
   const id = document.getElementById("announcementId").value;
@@ -97,7 +97,7 @@ function saveAnnouncement(e) {
         return;
       }
       notify("Αποθηκεύτηκε.", "ok");
-      // Reset the side-panel form for the next entry.
+      //Επαναφορά της φόρμας του πλαϊνού πάνελ για την επόμενη καταχώρηση.
       document.getElementById("announcementModalTitle").textContent = "Νέα Ανακοίνωση";
       document.getElementById("announcementId").value = "";
       document.getElementById("title").value = "";
@@ -110,7 +110,7 @@ function saveAnnouncement(e) {
     });
 }
 
-// Delete an announcement after confirmation.
+//Διαγραφή ανακοίνωσης μετά από επιβεβαίωση.
 function deleteAnnouncement(id) {
   confirmDialog("Διαγραφή ανακοίνωσης;", function () {
     api("/api/announcements/" + id, { method: "DELETE" })

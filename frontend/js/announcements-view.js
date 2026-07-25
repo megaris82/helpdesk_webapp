@@ -1,6 +1,6 @@
-// Logic for announcements-view.html: read-only announcement list for all users.
+//Λογική για το announcements-view.html: λίστα ανακοινώσεων μόνο για ανάγνωση για όλους τους χρήστες.
 
-// Redirect to login if not authenticated; grab the user object.
+//Ανακατεύθυνση στη σελίδα σύνδεσης αν δεν υπάρχει ταυτοποίηση· λήψη του αντικειμένου χρήστη.
 const user = requireAuth();
 
 if (user) {
@@ -8,7 +8,7 @@ if (user) {
   loadAnnouncements();
 }
 
-// Load and render all announcements (no edit/delete actions on this page).
+//Φόρτωση και απόδοση όλων των ανακοινώσεων (χωρίς ενέργειες επεξεργασίας/διαγραφής σε αυτή τη σελίδα).
 function loadAnnouncements() {
   api("/api/announcements")
     .then(function (res) {

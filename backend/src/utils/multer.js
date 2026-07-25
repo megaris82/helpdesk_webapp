@@ -2,19 +2,19 @@ const path = require("path");
 const crypto = require("crypto");
 const multer = require("multer");
 
-// Where uploaded files end up on disk.
+//Πού καταλήγουν τα μεταφορτωμένα αρχεία στον δίσκο.
 const UPLOAD_DIR = path.join(__dirname, "..", "..", "uploads");
 
-// Only images are allowed. We check both the MIME type and the extension so
-// that a file claiming "image/jpeg" but named "evil.php" gets rejected.
+//Επιτρέπονται μόνο εικόνες. Ελέγχουμε τόσο τον MIME type όσο και την επέκταση ώστε
+//ένα αρχείο που ισχυρίζεται "image/jpeg" αλλά ονομάζεται "evil.php" να απορρίπτεται.
 const ALLOWED = ["image/jpeg", "image/png", "image/gif", "image/webp"];
 const ALLOWED_EXT = [".jpg", ".jpeg", ".png", ".gif", ".webp"];
 
-// 5 MB max per file.
+//5 MB μέγιστο ανά αρχείο.
 const MAX_SIZE = 5 * 1024 * 1024;
 
-// Save files to UPLOAD_DIR with a random hex name so original names (and any
-// weird characters in them) can't collide or be guessed.
+//Αποθήκευση αρχείων στο UPLOAD_DIR με ένα τυχαίο hex όνομα ώστε τα αρχικά ονόματα (και τυχόν
+//περίεργοι χαρακτήρες σε αυτά) να μην μπορούν να συγκρουστούν ή να μαντευτούν.
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, UPLOAD_DIR);
@@ -26,7 +26,7 @@ const storage = multer.diskStorage({
   },
 });
 
-// Reject anything that isn't in the allowed lists above.
+//Απόρριψη οτιδήποτε δεν βρίσκεται στις επιτρεπόμενες λίστες παραπάνω.
 const fileFilter = function (req, file, cb) {
   const ext = path.extname(file.originalname).toLowerCase();
   if (ALLOWED.includes(file.mimetype) && ALLOWED_EXT.includes(ext)) {
@@ -36,7 +36,7 @@ const fileFilter = function (req, file, cb) {
   }
 };
 
-// One file per request, under the form field name "attachment".
+//Ένα αρχείο ανά αίτημα, κάτω από το όνομα πεδίου της φόρμας "attachment".
 const upload = multer({
   storage: storage,
   limits: { fileSize: MAX_SIZE },

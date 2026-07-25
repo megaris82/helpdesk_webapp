@@ -3,11 +3,11 @@ const router = express.Router();
 const authController = require("../controllers/authController");
 const { authenticate } = require("../middleware/auth");
 
-// Submit a new (pending) registration.
+//Υποβολή μιας νέας (σε εκκρεμότητα) εγγραφής.
 router.post("/register", authController.register);
-// Log in and receive a JWT.
+//Σύνδεση και λήψη ενός JWT.
 router.post("/login", authController.login);
-// Get the profile of the logged-in user.
+//Λήψη του προφίλ του συνδεδεμένου χρήστη.
 router.get("/me", authenticate, authController.me);
 
 module.exports = router;

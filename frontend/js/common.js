@@ -1,12 +1,12 @@
-// Shared helpers used by every authenticated page: token/user storage, route
-// guards, the top nav, a fetch wrapper, HTML escaping, and the pop-up dialogs.
+//Κοινά helpers που χρησιμοποιούνται από κάθε σελίδα που απαιτεί αυθεντικοποίηση: αποθήκευση token/user, route
+//guards, το nav κορυφής, ένα fetch wrapper, HTML escaping, και τα αναδυόμενα παράθυρα.
 
-// Read the JWT from localStorage.
+//Διαβάζει το JWT από το localStorage.
 function getToken() {
   return localStorage.getItem("token");
 }
 
-// Read the current user object from localStorage (parsed JSON).
+//Διαβάζει το τρέχον αντικείμενο του χρήστη από το localStorage (parsed JSON).
 function getUser() {
   try {
     return JSON.parse(localStorage.getItem("user"));
@@ -15,15 +15,15 @@ function getUser() {
   }
 }
 
-// Clear the session and go back to the landing page.
+//Καθαρίζει τη συνεδρία και επιστρέφει στην αρχική σελίδα.
 function logout() {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
   window.location.href = "../index.html";
 }
 
-// Route guard. If there's no token, send to login. If the user's role isn't in
-// allowedRoles, send to the dashboard. Returns the user object or null.
+//Route guard. Αν δεν υπάρχει token, προωθεί στο login. Αν ο ρόλος του χρήστη δεν ανήκει στο
+//allowedRoles, προωθεί στο dashboard. Επιστρέφει το αντικείμενο του χρήστη ή null.
 function requireAuth(allowedRoles) {
   const token = getToken();
   const user = getUser();
@@ -38,9 +38,9 @@ function requireAuth(allowedRoles) {
   return user;
 }
 
-// Build the top navigation HTML based on the user's role.
-// Everyone sees "Tickets" and "Ανακοινώσεις"; admins also see "Χρήστες" and
-// "Κατηγορίες". Admins manage announcements, everyone else only views them.
+//Δημιουργεί την HTML του nav κορυφής με βάση τον ρόλο του χρήστη.
+//Όλοι βλέπουν τα "Tickets" και τις "Ανακοινώσεις". Οι διαχειριστές βλέπουν επίσης τους "Χρήστες" και
+//τις "Κατηγορίες". Οι διαχειριστές διαχειρίζονται τις ανακοινώσεις, οι υπόλοιποι μόνο τις βλέπουν.
 function renderNav(user) {
   const links = [{ label: "Tickets", href: "dashboard.html" }];
 
@@ -79,7 +79,7 @@ function renderNav(user) {
   );
 }
 
-// Inject the nav into the #nav placeholder on the current page.
+//Εισάγει το nav στο placeholder #nav της τρέχουσας σελίδας.
 function mountNav(user) {
   const holder = document.getElementById("nav");
   if (holder) {
@@ -87,7 +87,7 @@ function mountNav(user) {
   }
 }
 
-// Show / hide a modal overlay by id.
+//Εμφανίζει / κρύβει ένα modal overlay βάσει id.
 function openModalById(id) {
   document.getElementById(id).className = "overlay open";
 }
@@ -96,8 +96,8 @@ function closeModalById(id) {
   document.getElementById(id).className = "overlay";
 }
 
-// fetch wrapper: adds the Bearer token, serializes JSON bodies, and logs the
-// user out on a 401. Returns { status, data }.
+//fetch wrapper: προσθέτει το Bearer token, σειριοποιεί τα JSON bodies, και αποσυνδέει τον
+//χρήστη σε 401. Επιστρέφει { status, data }.
 function api(path, options) {
   options = options || {};
   const headers = options.headers || {};
@@ -121,8 +121,8 @@ function api(path, options) {
   });
 }
 
-// Escape a string before putting it into innerHTML, so user input can't inject
-// HTML/script tags.
+//Κάνει escape μια συμβολοσειρά πριν την τοποθετήσει στο innerHTML, ώστε η είσοδος του χρήστη να μην μπορεί να εισαγάγει
+//HTML/script tags.
 function escapeHtml(value) {
   if (value === null || value === undefined) {
     return "";
@@ -134,11 +134,11 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-// Show a confirm dialog. Calls onConfirm() if the user clicks "Διαγραφή".
+//Εμφανίζει ένα παράθυρο επιβεβαίωσης. Καλεί την onConfirm() αν ο χρήστης κάνει κλικ στο "Διαγραφή".
 function confirmDialog(message, onConfirm) {
   let overlay = document.getElementById("confirmOverlay");
   if (!overlay) {
-    // Build the dialog once, then reuse it.
+    //Δημιουργεί το παράθυρο μία φορά, και μετά το επαναχρησιμοποιεί.
     overlay = document.createElement("div");
     overlay.id = "confirmOverlay";
     overlay.className = "overlay";
@@ -158,7 +158,7 @@ function confirmDialog(message, onConfirm) {
     });
   }
   document.getElementById("confirmMessage").textContent = message;
-  // Replace the OK button so the previous click handler doesn't fire again.
+  //Αντικαθιστά το κουμπί OK ώστε το προηγούμενο click handler να μην ενεργοποιηθεί ξανά.
   const okBtn = document.getElementById("confirmOk");
   const newOk = okBtn.cloneNode(true);
   okBtn.parentNode.replaceChild(newOk, okBtn);
@@ -169,7 +169,7 @@ function confirmDialog(message, onConfirm) {
   overlay.className = "overlay open";
 }
 
-// Hide the confirm dialog.
+//Κρύβει το παράθυρο επιβεβαίωσης.
 function closeConfirm() {
   const overlay = document.getElementById("confirmOverlay");
   if (overlay) {
@@ -177,7 +177,7 @@ function closeConfirm() {
   }
 }
 
-// Show a notification popup. type can be "", "error", "ok", or "info".
+//Εμφανίζει ένα popup ειδοποίησης. Το type μπορεί να είναι "", "error", "ok", ή "info".
 function notify(message, type) {
   let overlay = document.getElementById("notifyOverlay");
   if (!overlay) {
@@ -204,7 +204,7 @@ function notify(message, type) {
   overlay.className = "overlay open";
 }
 
-// Hide the notification popup.
+//Κρύβει το popup ειδοποίησης.
 function closeNotify() {
   const overlay = document.getElementById("notifyOverlay");
   if (overlay) {
@@ -212,8 +212,8 @@ function closeNotify() {
   }
 }
 
-// Pull a readable error message out of an API response, preferring the
-// per-field details list when present.
+//Εξάγει ένα ευανάγνωστο μήνυμα σφάλματος από μια απόκριση API, δίνοντας προτεραιότητα στη
+//λίστα λεπτομερειών ανά πεδίο όταν υπάρχει.
 function errorText(data) {
   if (data && Array.isArray(data.details) && data.details.length) {
     return data.details.join(" • ");

@@ -13,7 +13,7 @@
   <main class="page">
     <h1 id="pageTitle">Τα Tickets μου</h1>
 
-    <!-- Agent view: all tickets, split into open/in_progress and closed -->
+    <!--Προβολή διαχειριστή/τεχνικού: όλα τα αιτήματα, χωρισμένα σε open/in_progress και κλειστά-->
     <section id="allSection">
       <h2 class="section-title">Ανοιχτά Αιτήματα</h2>
       <table class="data-table">
@@ -50,7 +50,7 @@
       </table>
     </section>
 
-    <!-- User view: open + past -->
+    <!-- Προβολή χρήστη: ανοιχτά + προηγούμενα -->
     <section id="userSection" style="display:none">
       <div class="section-head">
         <h2 class="section-title">Ανοιχτά Αιτήματα</h2>
@@ -87,7 +87,7 @@
     </section>
   </main>
 
-  <!-- Create ticket modal -->
+  <!--Παράθυρο δημιουργίας αιτήματος-->
   <div id="createOverlay" class="overlay" onclick="if (event.target === this) closeModalById('createOverlay')">
     <div class="modal">
       <button class="modal-close" onclick="closeModalById('createOverlay')">&times;</button>
@@ -110,7 +110,7 @@
     </div>
   </div>
 
-  <!-- Ticket detail modal -->
+  <!--παράθυρο λεπτομερειών αιτήματος-->
   <div id="detailOverlay" class="overlay" onclick="if (event.target === this) closeModalById('detailOverlay')">
     <div class="modal modal-lg">
       <button class="modal-close" onclick="closeModalById('detailOverlay')">&times;</button>
@@ -128,7 +128,7 @@
         <p id="detailDesc" class="detail-desc"></p>
       </div>
 
-      <!-- Agent-only management panel -->
+      <!--Πάνελ διαχείρισης μόνο για διαχειριστή και τεχνικούς-->
       <div id="agentPanel" style="display:none">
         <h3>Διαχείριση</h3>
         <div class="field">
@@ -150,7 +150,7 @@
         <button class="btn btn-solid" onclick="saveTicketChanges()">Αποθήκευση αλλαγών</button>
       </div>
 
-      <!-- Resolution (read-only for non-agents) -->
+      <!--Λύση (μόνο  ανάγνωση για τους χρήστες)-->
       <div class="field" id="resolutionReadonly" style="display:none">
         <label>Λύση</label>
         <p id="detailResolution" class="detail-desc"></p>
@@ -172,7 +172,7 @@
     </div>
   </div>
 
-  <!-- Attachment viewer modal -->
+  <!--Παράθυρο προβολής συνημμένου-->
   <div id="attachmentOverlay" class="overlay" onclick="if (event.target === this) closeModalById('attachmentOverlay')">
     <div class="modal modal-img">
       <button class="modal-close" onclick="closeModalById('attachmentOverlay')">&times;</button>

@@ -2,7 +2,7 @@ const { findAll, findById, update, remove, countAdmins } = require("../models/us
 const { ROLES, REGISTER_STATUSES } = require("../utils/constants");
 const { EMAIL_REGEX } = require("../utils/validation");
 
-// GET /api/users — list users, optionally filtered by ?role and/or ?register_status.
+//GET /api/users — προβολή χρηστών, προαιρετικά φιλτραρισμένων κατά ?role και/ή ?register_status.
 async function list(req, res, next) {
   try {
     const filters = {};
@@ -25,8 +25,8 @@ async function list(req, res, next) {
   }
 }
 
-// PUT /api/users/:id — update a user's profile, role, and registration status.
-// Admins also use this to approve or reject pending registrations.
+//PUT /api/users/:id — ενημέρωση του προφίλ, του ρόλου, και της κατάστασης εγγραφής ενός χρήστη.
+//Οι διαχειριστές το χρησιμοποιούν επίσης για να εγκρίνουν ή να απορρίπτουν εκκρεμείς εγγραφές.
 async function updateUser(req, res, next) {
   try {
     const existing = await findById(req.params.id);
@@ -35,23 +35,23 @@ async function updateUser(req, res, next) {
     }
 
     const errors = [];
-    // If a field isn't sent, keep the current value.
+    //Αν ένα πεδίο δεν αποσταλεί, διατήρησε την τρέχουσα τιμή.
     const role = req.body.role || existing.role;
     const register_status = req.body.register_status || existing.register_status;
 
-    // An admin can't demote themselves (would leave them unable to manage things).
+    //Ένας διαχειριστής δεν μπορεί να υποβιβάσει τον εαυτό του (θα τον άφηνε ανίκανο να διαχειριστεί τα πράγματα).
     if (Number(req.params.id) === req.user.id && role !== "admin") {
       return res.status(400).json({ error: "You cannot remove your own admin role" });
     }
-    // An admin can't set their own status to pending/denied, because then they
-    // couldn't log back in to fix it.
+//Ένας διαχειριστής δεν μπορεί να ορίσει τη δική του κατάσταση σε pending/denied, γιατί τότε δεν
+//θα μπορούσε να συνδεθεί ξανά για να το διορθώσει.
     if (
       Number(req.params.id) === req.user.id &&
       register_status !== "accepted"
     ) {
       return res.status(400).json({ error: "You cannot disable your own account" });
     }
-    // Don't let the last admin be demoted, or nobody can admin the system.
+    //Μην αφήνεις τον τελευταίο διαχειριστή να υποβιβαστεί, αλλιώς κανείς δεν μπορεί να διαχειρίζεται το σύστημα.
     if (existing.role === "admin" && role !== "admin" && (await countAdmins()) <= 1) {
       return res.status(400).json({ error: "Cannot demote the last administrator" });
     }
@@ -63,7 +63,7 @@ async function updateUser(req, res, next) {
       errors.push("register_status must be one of pending, denied, accepted");
     }
 
-    // Keep the existing value when a field is omitted from the request body.
+    //Διατήρησε την υπάρχουσα τιμή όταν ένα πεδίο παραλείπεται από το σώμα του request.
     const firstName = req.body.firstName !== undefined ? req.body.firstName : existing.firstName;
     const lastName = req.body.lastName !== undefined ? req.body.lastName : existing.lastName;
     const address = req.body.address !== undefined ? req.body.address : existing.address;
@@ -95,8 +95,8 @@ async function updateUser(req, res, next) {
   }
 }
 
-// DELETE /api/users/:id — remove a user. An admin can't delete themselves or
-// the last remaining admin.
+//DELETE /api/users/:id — αφαίρεση ενός χρήστη. Ένας διαχειριστής δεν μπορεί να διαγράψει τον εαυτό του ή
+//τον τελευταίο εναπομείναντα διαχειριστή.
 async function deleteUser(req, res, next) {
   try {
     const existing = await findById(req.params.id);

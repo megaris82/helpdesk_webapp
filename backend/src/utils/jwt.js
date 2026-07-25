@@ -1,18 +1,18 @@
 require("dotenv").config();
 const jwt = require("jsonwebtoken");
 
-// Secret used to sign/verify tokens. Comes from .env.
+//Secret που χρησιμοποιείται για υπογραφή/επαλήθευση των tokens. Προέρχεται από το .env.
 const JWT_SECRET = process.env.JWT_KEY;
-// How long a login token stays valid.
+//Πόσο καιρό παραμένει έγκυρο ένα token login.
 const JWT_EXPIRES_IN = "12h";
 
-// Builds a signed JWT for the given user payload (id, username, role).
+//Δημιουργεί ένα υπογεγραμμένο JWT για το δοθέν payload χρήστη (id, username, role).
 function signToken(payload) {
   return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
 }
 
-// Checks that a token is valid and returns its payload. Throws if it's
-// expired or tampered with.
+//Ελέγχει ότι ένα token είναι έγκυρο και επιστρέφει το payload του. Πετά σφάλμα αν έχει
+//λήξει ή παραβιαστεί.
 function verifyToken(token) {
   return jwt.verify(token, JWT_SECRET);
 }

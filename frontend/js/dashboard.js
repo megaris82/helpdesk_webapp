@@ -1,32 +1,32 @@
-// Logic for dashboard.html: the tickets list, the detail view, the new-ticket
-// form, and the agent management panel (status/assignment/resolution/comments).
+//Λογική για το dashboard.html: η λίστα των αιτημάτων, η προβολή λεπτομερειών, η φόρμα
+//νέου αιτήματος, και ο πίνακας διαχείρισης αντιπροσώπων (status/assignment/resolution/comments).
 
-// Redirect to login if not authenticated; grab the user object.
+//Ανακατευθύνει στο login αν δεν υπάρχει αυθεντικοποίηση· παίρνει το αντικείμενο του χρήστη.
 const user = requireAuth();
-// Tickets in these statuses count as "open" for regular users.
+//Τα αιτήματα σε αυτές τις καταστάσεις μετράνε ως "open" για τους απλούς χρήστες.
 const OPEN_STATUSES = ["open", "in_progress"];
 const PAST_STATUSES = ["closed"];
-// Tickets cached by id, so opening the detail modal can read from memory.
+//Τα αιτήματα cached ανά id, ώστε το άνοιγμα του modal λεπτομερειών να διαβάζει από τη μνήμη.
 let ticketsById = {};
-// Object URL for the attachment currently being previewed. Revoked when a
-// new one is opened, otherwise the browser keeps the blob alive.
+//Object URL για το συνημμένο που προβάλλεται αυτή τη στιγμή. Ανακαλείται όταν ανοίγει ένα
+//νέο, αλλιώς ο browser κρατάει το blob ζωντανό.
 let attachmentObjUrl = null;
 
 if (user) {
   mountNav(user);
-  // Regular users need the category list for the new-ticket form; agents don't.
+  //Οι απλοί χρήστες χρειάζονται τη λίστα κατηγοριών για τη φόρμα νέου αιτήματος· οι αντιπρόσωποι όχι.
   if (!isAgent()) {
     loadCategories();
   }
   loadTickets();
 }
 
-// Is the current user an agent (admin or technician)?
+//Είναι ο τρέχων χρήστης αντιπρόσωπος (διαχειριστής ή τεχνικός);
 function isAgent() {
   return user.role === "admin" || user.role === "technician";
 }
 
-// Turn a status into the text shown in the UI. Only in_progress needs changing.
+//Μετατρέπει ένα status στο κείμενο που εμφανίζεται στο UI. Μόνο το in_progress χρειάζεται αλλαγή.
 function statusLabel(status) {
   if (status === "in_progress") {
     return "in progress";
@@ -34,7 +34,7 @@ function statusLabel(status) {
   return status || "";
 }
 
-// Build the "Άνοιγμα" button cell for a table row.
+//Δημιουργεί το κελί του κουμπιού "Άνοιγμα" για μια γραμμή του πίνακα.
 function openCell(id) {
   return (
     '<td class="actions">' +
@@ -43,7 +43,7 @@ function openCell(id) {
   );
 }
 
-// Load tickets from the API and render them (all for agents, own for users).
+//Φορτώνει τα αιτήματα από το API και τα εμφανίζει (όλα για αντιπροσώπους, τα δικά τους για χρήστες).
 function loadTickets() {
   api("/api/tickets")
     .then(function (res) {
@@ -63,8 +63,8 @@ function loadTickets() {
     });
 }
 
-// Render the agent view: two tables, one for open/in_progress and one for closed.
-// Within each table rows are sorted by id ascending.
+//Αποδίδει την προβολή αντιπροσώπου: δύο πίνακες, ένας για open/in_progress και ένας για closed.
+//Μέσα σε κάθε πίνακα οι γραμμές ταξινομούνται ανά id αυξόντα.
 function renderAll(tickets) {
   document.getElementById("allSection").style.display = "";
   document.getElementById("userSection").style.display = "none";
@@ -100,7 +100,7 @@ function renderAll(tickets) {
   }
 }
 
-// Build the rows for the agent tables (includes creator and assignee columns).
+//Δημιουργεί τις γραμμές για τους πίνακες αντιπροσώπων (περιλαμβάνει στήλες creator και assignee).
 function buildAgentRows(tickets) {
   let html = "";
   for (let i = 0; i < tickets.length; i++) {
@@ -120,7 +120,7 @@ function buildAgentRows(tickets) {
   return html;
 }
 
-// Render the user view: open tickets on top, past (closed) tickets below.
+//Αποδίδει την προβολή χρήστη: ανοιχτά αιτήματα στην κορυφή, προηγούμενα (κλειστά) αιτήματα από κάτω.
 function renderUser(tickets) {
   document.getElementById("allSection").style.display = "none";
   document.getElementById("userSection").style.display = "";
@@ -151,7 +151,7 @@ function renderUser(tickets) {
   }
 }
 
-// Build the rows for the user tables (no creator/assignee columns).
+//Δημιουργεί τις γραμμές για τους πίνακες χρήστη (χωρίς στήλες creator/assignee).
 function buildRows(tickets) {
   let html = "";
   for (let i = 0; i < tickets.length; i++) {
@@ -169,7 +169,7 @@ function buildRows(tickets) {
   return html;
 }
 
-// Fill the read-only info box at the top of the detail modal.
+//Γεμίζει το read-only πλαίσιο πληροφοριών στην κορυφή του modal λεπτομερειών.
 function renderTicketInfo(t) {
   document.getElementById("detailId").textContent = t.id;
   document.getElementById("detailStatus").textContent = statusLabel(t.status);
@@ -182,7 +182,7 @@ function renderTicketInfo(t) {
   document.getElementById("detailResolution").textContent = t.resolution || "";
 }
 
-// Open the detail modal for a ticket and fill it in.
+//Ανοίγει το modal λεπτομερειών για ένα αίτημα και το γεμίζει.
 function openTicket(id) {
   const t = ticketsById[id];
   if (!t) {
@@ -190,8 +190,8 @@ function openTicket(id) {
   }
   renderTicketInfo(t);
 
-  // Attachment buttons. We pass the ticket id + index (not the file path) into
-  // the onclick, so the path isn't sitting in an inline HTML attribute.
+  //Κουμπιά συνημμένων. Περνάμε το id του αιτήματος + το index (όχι τη διαδρομή αρχείου) στο
+  //onclick, ώστε η διαδρομή να μην βρίσκεται σε ένα inline HTML attribute.
   const att = document.getElementById("detailAttachments");
   const files = t.attachments || [];
   if (!files.length) {
@@ -209,7 +209,7 @@ function openTicket(id) {
   const agent = isAgent();
   const resolution = t.resolution || "";
   document.getElementById("agentPanel").style.display = agent ? "" : "none";
-  // Non-agents only see the resolution box if there is one.
+  //Οι μη-αντιπρόσωποι βλέπουν το πλαίσιο resolution μόνο αν υπάρχει.
   document.getElementById("resolutionReadonly").style.display = agent ? "none" : resolution ? "" : "none";
   document.getElementById("commentBox").style.display = agent ? "" : "none";
   document.getElementById("detailResolution").textContent = resolution;
@@ -225,7 +225,7 @@ function openTicket(id) {
   openModalById("detailOverlay");
 }
 
-// Fill the "assign to technician" dropdown with all technicians.
+//Γεμίζει το dropdown "ανάθεση σε τεχνικό" με όλους τους τεχνικούς.
 function loadTechnicians(selectedId) {
   const select = document.getElementById("detailAssigneeInput");
   api("/api/users?role=technician")
@@ -247,7 +247,7 @@ function loadTechnicians(selectedId) {
     });
 }
 
-// Save an agent's status/resolution/assignment changes for a ticket.
+//Αποθηκεύει τις αλλαγές του αντιπροσώπου σε status/resolution/assignment για ένα αίτημα.
 function saveTicketChanges() {
   const id = document.getElementById("detailId").textContent;
   const payload = {
@@ -277,7 +277,7 @@ function saveTicketChanges() {
     });
 }
 
-// Load and render the comments for a ticket.
+//Φορτώνει και εμφανίζει τα σχόλια για ένα αίτημα.
 function loadComments(id) {
   const box = document.getElementById("detailComments");
   api("/api/tickets/" + id + "/comments")
@@ -303,7 +303,7 @@ function loadComments(id) {
     });
 }
 
-// Post a new comment as the current agent.
+//Αναρτά ένα νέο σχόλιο ως ο τρέχων αντιπρόσωπος.
 function addComment() {
   const id = document.getElementById("detailId").textContent;
   const input = document.getElementById("commentInput");
@@ -325,7 +325,7 @@ function addComment() {
     });
 }
 
-// Fill the category <select> in the new-ticket form.
+//Γεμίζει το <select> κατηγορίας στη φόρμα νέου αιτήματος.
 function loadCategories() {
   api("/api/categories")
     .then(function (res) {
@@ -343,13 +343,13 @@ function loadCategories() {
     });
 }
 
-// Open the "new ticket" modal, resetting the form first.
+//Ανοίγει το modal "νέου αιτήματος", επαναφέροντας πρώτα τη φόρμα.
 function openCreateModal() {
   document.getElementById("createForm").reset();
   openModalById("createOverlay");
 }
 
-// Submit a new ticket (with an optional image) as multipart/form-data.
+//Υποβάλλει ένα νέο αίτημα (με προαιρετική εικόνα) ως multipart/form-data.
 function submitCreate(e) {
   e.preventDefault();
   const form = document.getElementById("createForm");
@@ -364,7 +364,7 @@ function submitCreate(e) {
     return;
   }
 
-  // Match the backend 5 MB limit so we fail early instead of after uploading.
+  //Τηρεί το όριο 5 MB του backend ώστε να αποτύχουμε νωρίς αντί να αποτύχουμε μετά το upload.
   const fileInput = form.querySelector("#attachment");
   if (fileInput && fileInput.files && fileInput.files[0]) {
     if (fileInput.files[0].size > 5 * 1024 * 1024) {
@@ -388,9 +388,9 @@ function submitCreate(e) {
     });
 }
 
-// Open the attachment viewer for the attachment at `index` of ticket `id`.
-// The file is fetched through /api/uploads (which checks ownership) and shown
-// via a blob URL so the token-protected response can be displayed in an <img>.
+//Ανοίγει τον προβολέα συνημμένων για το συνημμένο στο `index` του αιτήματος `id`.
+//Το αρχείο ανακτάται μέσω του /api/uploads (το οποίο ελέγχει την ιδιοκτησία) και εμφανίζεται
+//μέσω ενός blob URL ώστε η token-protected απόκριση να μπορεί να εμφανιστεί σε ένα <img>.
 function viewAttachment(id, index) {
   const t = ticketsById[id];
   if (!t || !t.attachments || !t.attachments[index]) {
@@ -413,9 +413,9 @@ function viewAttachment(id, index) {
       if (!blob) {
         return;
       }
-      // Revoke the previous object URL so we don't leak blob memory. We do it
-      // before creating the new one (not on img load) because the same URL is
-      // used by both the <img> and the download <a> below.
+      //Ανακαλεί το προηγούμενο object URL ώστε να μην έχουμε διαρροή blob μνήμης. Το κάνουμε
+      //πριν από τη δημιουργία του νέου (όχι στο img load) επειδή το ίδιο URL
+      //χρησιμοποιείται και από το <img> και από το download <a> παρακάτω.
       if (attachmentObjUrl) {
         URL.revokeObjectURL(attachmentObjUrl);
       }
